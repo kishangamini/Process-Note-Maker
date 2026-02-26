@@ -28,6 +28,9 @@ yarn-error.log*
 # local env files
 .env*.local
 
+# SQLite database (local data — do not commit)
+/data/
+
 # vercel
 .vercel
 

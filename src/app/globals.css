@@ -2,26 +2,74 @@
 @tailwind components;
 @tailwind utilities;
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --navy-700: #1B2A4A;
+  --navy-600: #243464;
+  --navy-500: #2C3E70;
+  --gold-500: #C9A84C;
+  --bg: #F5F7FA;
+  --border: #E2E8F0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: #1A202C;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #F1F5F9; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* ── Mermaid Diagrams ── */
+.mermaid-container svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ── Professional table ── */
+.pro-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.pro-table th {
+  background: var(--navy-700);
+  color: #fff;
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.pro-table td { padding: 9px 14px; border-bottom: 1px solid var(--border); }
+.pro-table tr:last-child td { border-bottom: none; }
+.pro-table tr:hover td { background: #F8FAFC; }
+
+/* ── Print styles ── */
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+  .print-page {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .text-balance { text-wrap: balance; }
+  .gold-line {
+    border-left: 4px solid var(--gold-500);
+    padding-left: 12px;
+  }
+  .section-header {
+    @apply text-xs font-bold uppercase tracking-widest text-navy-700 mb-3;
+    letter-spacing: 0.1em;
   }
 }
